@@ -1,0 +1,470 @@
+/* ── Feed Page Layout ── */
+.feed-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feed-header h2 {
+  margin-bottom: var(--space-1);
+}
+
+/* ── Controls: Search + Filters ── */
+.feed-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.feed-search {
+  position: relative;
+  max-width: 480px;
+}
+
+.feed-search .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--color-gray-400);
+  pointer-events: none;
+}
+
+.feed-search input {
+  width: 100%;
+  padding: 10px var(--space-2) 10px 40px;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.feed-search input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(15, 157, 88, 0.1);
+}
+
+.feed-filters {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: 8px 16px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  color: var(--color-gray-500);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-tab.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ── Empty State ── */
+.feed-empty {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+/* ── Cards Grid ── */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-4);
+}
+
+.feed-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.feed-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image placeholder */
+.feed-card-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 140px;
+  cursor: pointer;
+}
+
+.feed-card-category-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Card Body */
+.feed-card-body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.feed-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feed-card-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gray-400);
+  letter-spacing: 0.04em;
+}
+
+.feed-card-top .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-info {
+  background-color: rgba(66, 133, 244, 0.15);
+  color: #2b6cb0;
+}
+
+.feed-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.feed-card-title:hover {
+  color: var(--color-primary);
+}
+
+.feed-card-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.feed-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feed-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--color-gray-400);
+}
+
+.feed-card-meta span svg {
+  flex-shrink: 0;
+}
+
+/* Footer */
+.feed-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-gray-200);
+  margin-top: auto;
+}
+
+.verification-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-gray-500);
+}
+
+.verified-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.resolved-label {
+  color: var(--color-gray-400);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+/* Open detail arrow */
+.feed-card-open {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-400);
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.feed-card:hover .feed-card-open {
+  opacity: 1;
+}
+
+.feed-card-open:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 0;
+  position: relative;
+  animation: modalSlideIn 0.2s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-gray-500);
+  z-index: 2;
+  transition: background-color 0.2s;
+}
+
+.modal-close:hover {
+  background-color: var(--color-gray-100);
+}
+
+.modal-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.modal-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.modal-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.modal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-gray-500);
+}
+
+.modal-meta span svg {
+  color: var(--color-gray-400);
+  flex-shrink: 0;
+}
+
+.modal-description {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-gray-100);
+  border-radius: var(--radius-sm);
+}
+
+.modal-description svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.modal-description p {
+  font-size: 0.925rem;
+  color: var(--color-neutral-dark);
+  line-height: 1.6;
+}
+
+/* ── Timeline ── */
+.modal-timeline {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.modal-timeline h3 {
+  margin-bottom: var(--space-3);
+}
+
+.timeline-list {
+  list-style: none;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--color-gray-200);
+}
+
+.timeline-step {
+  position: relative;
+  padding-bottom: var(--space-3);
+  padding-left: var(--space-2);
+}
+
+.timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -17px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--color-gray-300);
+  border: 2px solid var(--color-white);
+}
+
+.timeline-step.done .timeline-dot {
+  background-color: var(--color-primary);
+}
+
+.timeline-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timeline-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-neutral-dark);
+}
+
+.timeline-step:not(.done) .timeline-label {
+  color: var(--color-gray-400);
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .feed-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feed-search {
+    max-width: 100%;
+  }
+
+  .modal-content {
+    max-height: 95vh;
+  }
+
+  .modal-meta {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .feed-card-open {
+    display: none;
+  }
+}

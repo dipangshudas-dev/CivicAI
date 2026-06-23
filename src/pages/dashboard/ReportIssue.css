@@ -1,0 +1,317 @@
+.report-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 960px;
+}
+
+/* Header */
+.report-header h2 {
+  margin-bottom: var(--space-1);
+}
+
+/* Two-column layout */
+.report-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Form section title */
+.form-section-title {
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+/* Select styling (matching existing input-group input) */
+.input-group select {
+  padding: 10px var(--space-2);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: var(--color-white);
+  color: var(--color-neutral-dark);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.input-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(15, 157, 88, 0.1);
+}
+
+/* Textarea styling (matching existing input-group input) */
+.input-group textarea {
+  padding: 10px var(--space-2);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 100px;
+}
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(15, 157, 88, 0.1);
+}
+
+/* Location input with icon */
+.location-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.location-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-gray-400);
+  pointer-events: none;
+}
+.location-input-wrap input {
+  padding-left: 36px;
+}
+
+/* Upload area */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-4) var(--space-3);
+  border: 2px dashed var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-gray-500);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.upload-area:hover,
+.upload-area:focus-visible {
+  border-color: var(--color-primary);
+  background-color: rgba(15, 157, 88, 0.04);
+}
+.upload-area span {
+  font-size: 0.875rem;
+}
+.upload-hint {
+  font-size: 0.75rem !important;
+  color: var(--color-gray-400);
+}
+
+/* Image preview */
+.image-preview-section {
+  margin-bottom: var(--space-2);
+}
+.image-preview-container {
+  position: relative;
+  display: inline-block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-gray-200);
+}
+.image-preview-container img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.image-remove-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-danger);
+  transition: background-color 0.2s;
+}
+.image-remove-btn:hover {
+  background-color: var(--color-gray-100);
+}
+.image-filename {
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: 12px;
+}
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Summary Card ── */
+.summary-empty {
+  padding: var(--space-4) 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-gray-400);
+}
+
+.summary-value {
+  font-size: 0.95rem;
+  color: var(--color-neutral-dark);
+  word-break: break-word;
+}
+
+.summary-desc {
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+  line-height: 1.5;
+}
+
+.summary-image {
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+}
+
+/* ── Success State ── */
+.report-success {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.success-icon-wrap {
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+  display: inline-flex;
+}
+
+.report-success h2 {
+  margin-bottom: var(--space-1);
+}
+
+/* ── Issue Card (post-submission) ── */
+.issue-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.issue-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.issue-card-id {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gray-400);
+  letter-spacing: 0.04em;
+}
+
+.issue-card-title {
+  margin-top: 4px;
+}
+
+.issue-card-body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.issue-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--color-gray-500);
+}
+.meta-item svg {
+  color: var(--color-gray-400);
+  flex-shrink: 0;
+}
+
+.issue-card-description {
+  display: flex;
+  gap: var(--space-1);
+  align-items: flex-start;
+  padding: var(--space-2);
+  background-color: var(--color-gray-100);
+  border-radius: var(--radius-sm);
+}
+.issue-card-description svg {
+  color: var(--color-gray-400);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.issue-card-description p {
+  font-size: 0.9rem;
+  color: var(--color-gray-500);
+  line-height: 1.5;
+}
+
+.issue-card-image img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .report-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .report-summary {
+    order: -1;
+  }
+
+  .issue-card-meta {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
